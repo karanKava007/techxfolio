@@ -216,4 +216,12 @@ export const projects = [
     screenshot: '/projects/b1-church.webp',
     links: { ...noLinks, live: 'https://b1.church/' },
   },
+  {
+    name: 'Phiny',
+    description:
+      'An AI career preparation platform for students in India, with mock interviews, resume tools and placement guides. I work on the React website: UI, API integration, animations and performance.',
+    technologies: ['React', 'UI Development', 'API Integration', 'Animations', 'Performance'],
+    screenshot: '/projects/phiny.webp',
+    links: { ...noLinks, live: 'https://phiny.ai/' },
+  },
 ]
