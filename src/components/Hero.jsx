@@ -3,7 +3,7 @@ import { ArrowDown, MapPin } from 'lucide-react'
 import { personalInfo } from '../data/personalInfo.js'
 import AppStack from './AppStack.jsx'
 import ButtonLink from './ButtonLink.jsx'
-import ResumeLink from './ResumeLink.jsx'
+import ResumeLinks from './ResumeLinks.jsx'
 
 const order = (i) => ({ '--i': i })
 
@@ -55,8 +55,8 @@ export default function Hero() {
               <ButtonLink href="#contact" variant="secondary">
                 Let's Connect
               </ButtonLink>
-              <ResumeLink className="sm:ml-3 lg:ml-0 xl:ml-3" />
             </div>
+            <ResumeLinks style={order(7)} className="rise mt-4" />
           </div>
           <AppStack active={layer} onActivate={setLayer} intro labels />
         </div>
@@ -65,7 +65,7 @@ export default function Hero() {
           {personalInfo.quickFacts.map(({ label, value }, i) => (
             <div
               key={label}
-              style={order(7 + i)}
+              style={order(8 + i)}
               className="rise flex gap-4 border-b border-line py-3.5 sm:block sm:py-5 sm:pr-6"
             >
               <dt className="w-28 shrink-0 text-sm text-muted sm:w-auto">{label}</dt>

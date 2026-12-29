@@ -1,5 +1,5 @@
 import { personalInfo } from '../data/personalInfo.js'
-import ResumeLink from './ResumeLink.jsx'
+import ResumeLinks from './ResumeLinks.jsx'
 
 export default function Footer() {
   return (
@@ -8,7 +8,7 @@ export default function Footer() {
         <p className="text-muted">
           {personalInfo.name}, {personalInfo.title}
         </p>
-        <ResumeLink />
+        <ResumeLinks />
       </div>
     </footer>
   )

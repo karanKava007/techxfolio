@@ -17,7 +17,7 @@ npm run preview   # serve the production build, http://localhost:4173
 
 | What | Where |
 | --- | --- |
-| Resume | Save it as `public/Karan_Kava_Resume.pdf` |
+| Resume | Google Drive, set by `resumeDriveId` in `src/data/personalInfo.js` |
 | Projects | `src/data/projects.js` |
 | Project screenshots | `public/projects/`, then set `screenshot: '/projects/sela.webp'` |
 | Name, intro, contact, languages | `src/data/personalInfo.js` |
@@ -27,9 +27,9 @@ npm run preview   # serve the production build, http://localhost:4173
 | Education and certifications | `src/data/education.js` |
 | Page title and search description | `index.html` |
 
-**Resume.** The build checks that the PDF exists. Until it does, the site shows
-"Request Resume", which opens an email to you. Once the file is there, the next build
-shows "Download Resume". To update it later, replace the file and redeploy.
+**Resume.** The PDF is on Google Drive and must stay shared as "Anyone with the link".
+To update it, open the file in Drive and choose *File information > Manage versions >
+Upload new version*. The link stays the same, so the site needs no change.
 
 **Screenshots.** Portrait images of about 800 x 1000 in WebP or JPG fit best. A project
 without one shows a designed placeholder.
@@ -52,14 +52,14 @@ Git deploys also add the canonical URL from the site address Netlify provides.
 ## Structure
 
 ```
-public/            favicon, robots.txt, resume, project screenshots
+public/            favicon, robots.txt, project screenshots
 scripts/           prerender.mjs writes the rendered page into dist/index.html
 src/
   components/      one file per section, plus shared pieces:
-                   Section, ButtonLink, ResumeLink, ProjectCard,
+                   Section, ButtonLink, ResumeLinks, ProjectCard,
                    ProjectPlaceholder, AppStack (hero illustration), Icons
   data/            all editable content
   assets/fonts/    Manrope, self-hosted (license in OFL.txt)
   index.css        colors, font and animations
-vite.config.js     build setup and the resume check
+vite.config.js     build setup
 ```

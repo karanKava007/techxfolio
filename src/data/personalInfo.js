@@ -6,8 +6,9 @@ export const personalInfo = {
   heroDescription:
     'I build scalable, high-performance mobile applications and modern web experiences. From crafting intuitive interfaces to integrating native capabilities and managing production releases, I turn ideas into reliable digital products.',
 
-  // Replace the PDF at public/Karan_Kava_Resume.pdf to update the resume.
-  resumePath: '/Karan_Kava_Resume.pdf',
+  // The resume lives on Google Drive and must be shared as "Anyone with the link".
+  // To update it, use "Manage versions" on the same Drive file, so this id stays valid.
+  resumeDriveId: '1Ts0RxgiGi_AxPwI_u7tyq_9J-o98GA9P',
 
   quickFacts: [
     { label: 'Experience', value: '3+ years, since June 2023' },
