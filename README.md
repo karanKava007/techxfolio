@@ -17,7 +17,7 @@ npm run preview   # serve the production build, http://localhost:4173
 
 | What | Where |
 | --- | --- |
-| Resume | Google Drive, set by `resumeDriveId` in `src/data/personalInfo.js` |
+| Resume | `public/Karan_Kava_Resume.pdf` |
 | Projects | `src/data/projects.js` |
 | Project screenshots | `public/projects/`, then set `screenshot: '/projects/sela.webp'` |
 | Name, intro, contact, languages | `src/data/personalInfo.js` |
@@ -27,9 +27,8 @@ npm run preview   # serve the production build, http://localhost:4173
 | Education and certifications | `src/data/education.js` |
 | Page title and search description | `index.html` |
 
-**Resume.** The PDF is on Google Drive and must stay shared as "Anyone with the link".
-To update it, open the file in Drive and choose *File information > Manage versions >
-Upload new version*. The link stays the same, so the site needs no change.
+**Resume.** Edit `resume/resume.html`, open it in Chrome, choose *Print > Save as PDF* with
+*Background graphics* on, and save it as `public/Karan_Kava_Resume.pdf`.
 
 **Screenshots.** Landscape images of 1280 x 800 in WebP or JPG fit best. A project
 without one shows a designed placeholder.
