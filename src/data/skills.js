@@ -3,7 +3,7 @@ export const coreSkills = [
   {
     title: 'Frontend & Mobile',
     note: 'What I build with, on phones and on the web.',
-    skills: ['React Native', 'React'],
+    skills: ['React Native', 'React', 'Next.js'],
   },
   { title: 'Languages', note: 'The code behind both.', skills: ['TypeScript', 'JavaScript'] },
 ]

@@ -31,7 +31,7 @@ npm run preview   # serve the production build, http://localhost:4173
 To update it, open the file in Drive and choose *File information > Manage versions >
 Upload new version*. The link stays the same, so the site needs no change.
 
-**Screenshots.** Portrait images of about 800 x 1000 in WebP or JPG fit best. A project
+**Screenshots.** Landscape images of 1280 x 800 in WebP or JPG fit best. A project
 without one shows a designed placeholder.
 
 **Project links.** Fill in `live`, `playStore` or `appStore`. Empty links stay hidden.
@@ -56,7 +56,7 @@ public/            favicon, robots.txt, project screenshots
 scripts/           prerender.mjs writes the rendered page into dist/index.html
 src/
   components/      one file per section, plus shared pieces:
-                   Section, ButtonLink, ResumeLinks, ProjectCard,
+                   Section, ButtonLink, ResumeLinks, ProjectItem, ProjectImage, ProjectWebWork,
                    ProjectPlaceholder, AppStack (hero illustration), Icons
   data/            all editable content
   assets/fonts/    Manrope, self-hosted (license in OFL.txt)

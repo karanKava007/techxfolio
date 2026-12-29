@@ -1,14 +1,17 @@
 import { projects } from '../data/projects.js'
-import ProjectCard from './ProjectCard.jsx'
+import ProjectItem from './ProjectItem.jsx'
 import Section from './Section.jsx'
 
 export default function Projects() {
   return (
     <Section id="projects" title="Featured projects">
-      <ul className="grid gap-x-6 gap-y-8 sm:grid-cols-2 sm:gap-y-14 lg:grid-cols-4">
+      <ul>
         {projects.map((project, index) => (
-          <li key={project.name} className="reveal" style={{ '--i': index % 4 }}>
-            <ProjectCard project={project} index={index} />
+          <li
+            key={project.name}
+            className="border-t border-line py-12 first:border-t-0 first:pt-0 last:pb-0 md:py-16"
+          >
+            <ProjectItem project={project} index={index} />
           </li>
         ))}
       </ul>

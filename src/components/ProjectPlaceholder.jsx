@@ -24,9 +24,9 @@ export default function ProjectPlaceholder({ name, index }) {
 
   return (
     <svg
-      viewBox="22 28 276 345"
+      viewBox="10 60 300 280"
       className="size-full"
-      preserveAspectRatio="xMidYMid slice"
+      preserveAspectRatio="xMidYMid meet"
       aria-hidden="true"
     >
       <g transform={`translate(${facing.x} ${facing.y})`}>
