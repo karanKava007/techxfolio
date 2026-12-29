@@ -53,9 +53,10 @@ export default function RootLayout({ children }) {
       <head>
         <meta name="theme-color" content="#fbfcff" suppressHydrationWarning />
         <meta name="color-scheme" content="light dark" />
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
+        {/* Not in <head>: Netlify adds a comment there, which breaks hydration of a script. */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:font-semibold focus:text-base-900"
