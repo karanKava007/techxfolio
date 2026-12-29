@@ -7,7 +7,7 @@ export const site = {
   url,
   title: `${personalInfo.name} | React Native & React Developer in Surat, India`,
   description:
-    'Karan Kava is a Senior React Native, React and Next.js developer in Surat, India, with 3+ years building Android, iOS and web apps. See projects and resume.',
+    'Karan Kava is a Senior React Native and React developer in Surat, India, with 3+ years building Android, iOS and web apps. See projects and resume.',
   shareImage: {
     url: '/karan-kava-react-native-developer.png',
     width: 1200,

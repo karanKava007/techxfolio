@@ -1,7 +1,6 @@
 export const personalInfo = {
   name: 'Karan Kava',
   title: 'Senior React Native & React Developer',
-  availability: 'Open to Opportunities in Ahmedabad',
 
   heroDescription:
     'I build scalable, high-performance mobile applications and modern web experiences. From crafting intuitive interfaces to integrating native capabilities and managing production releases, I turn ideas into reliable digital products.',
@@ -12,7 +11,7 @@ export const personalInfo = {
   quickFacts: [
     { label: 'Experience', value: '3+ years, since June 2023' },
     { label: 'Currently at', value: 'Intus Software Solutions' },
-    { label: 'Based in', value: 'Surat, open to relocating to Ahmedabad' },
+    { label: 'Based in', value: 'Surat, India' },
     { label: 'Notice period', value: '30 days' },
   ],
 
@@ -27,7 +26,7 @@ export const personalInfo = {
     "I'm Karan Kava, a React Native and React Developer with 3+ years of professional experience at Intus Software Solutions.",
     'I specialize in building cross-platform mobile applications using React Native and React, with strong experience in JavaScript, TypeScript, state management, API integration, native modules, and application performance optimization.',
     'I enjoy taking ownership of the complete frontend development lifecycle, from implementing screens and integrating APIs to debugging production issues, managing native configurations, and deploying applications to Google Play Store and Apple App Store.',
-    "I'm currently based in Surat and open to relocating to Ahmedabad for the right opportunity.",
+    "I'm currently based in Surat.",
   ],
 
   highlights: [

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowDown, MapPin } from 'lucide-react'
+import { ArrowDown } from 'lucide-react'
 import { personalInfo } from '../data/personalInfo.js'
 import AppStack from './AppStack.jsx'
 import ButtonLink from './ButtonLink.jsx'
@@ -17,13 +17,9 @@ export default function Hero() {
       <div className="shell">
         <div className="grid items-center gap-x-8 gap-y-12 pt-10 pb-12 md:pt-14 lg:min-h-[calc(100svh-14.5rem)] lg:grid-cols-[1.02fr_1fr] lg:py-10">
           <div>
-            <p className="rise flex items-center gap-2 text-[0.9375rem] font-medium text-muted">
-              <MapPin size={18} className="shrink-0 text-blue" aria-hidden="true" />
-              {personalInfo.availability}
-            </p>
             <h1
               id="hero-title"
-              className="mt-5 text-[clamp(2.9rem,6.4vw,5.5rem)] leading-[0.98] font-semibold tracking-[-0.05em]"
+              className="text-[clamp(2.9rem,6.4vw,5.5rem)] leading-[0.98] font-semibold tracking-[-0.05em]"
             >
               {["Hi, I'm ", `${personalInfo.name}.`].map((text, i) => (
                 <span key={text} className="-mb-[0.14em] block overflow-clip pb-[0.14em]">

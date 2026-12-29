@@ -12,7 +12,7 @@ import { resumeData } from '../../structuredData.js'
 
 const title = `${personalInfo.name} Resume | ${personalInfo.title}`
 const description =
-  'Resume of Karan Kava: React Native, React and Next.js developer at Intus Software Solutions, Surat. Skills, experience, nine projects, certifications and PDF.'
+  'Resume of Karan Kava: React Native and React developer at Intus Software Solutions, Surat. Skills, experience, nine projects, certifications and PDF.'
 
 export const metadata = {
   title: { absolute: title },
