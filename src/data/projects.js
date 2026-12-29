@@ -219,8 +219,15 @@ export const projects = [
   {
     name: 'Phiny',
     description:
-      'An AI career preparation platform for students in India, with mock interviews, resume tools and placement guides. I work on the React website: UI, API integration, animations and performance.',
-    technologies: ['React', 'UI Development', 'API Integration', 'Animations', 'Performance'],
+      'An AI career preparation platform for students in India, with mock interviews, resume tools and placement guides. I worked on the React UI, animations and performance, and used Redux and APIs to manage data such as interview rounds.',
+    technologies: [
+      'React',
+      'Tailwind CSS',
+      'Redux',
+      'API Integration',
+      'Animations',
+      'Performance',
+    ],
     screenshot: '/projects/phiny.webp',
     links: { ...noLinks, live: 'https://phiny.ai/' },
   },
