@@ -118,7 +118,7 @@ export const projects = [
       'Google Maps',
       'Camera & Gallery',
     ],
-    screenshot: '',
+    screenshot: '/projects/sela.webp',
     links: {
       ...noLinks,
       playStore: 'https://play.google.com/store/apps/details?id=com.sela.mobile',

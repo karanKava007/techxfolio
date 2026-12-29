@@ -12,7 +12,7 @@ export default function ProjectItem({ project, index }) {
   return (
     <article>
       <div className="reveal group grid items-center gap-x-12 gap-y-6 md:grid-cols-2">
-        <ProjectImage src={screenshot} alt={`${name} website`} name={name} index={index} />
+        <ProjectImage src={screenshot} alt={`Screenshot of ${name}`} name={name} index={index} />
 
         <div>
           {active && (
