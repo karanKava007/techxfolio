@@ -1,0 +1,302 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('./assets/fonts/manrope-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+
+  /* Light theme, the default. Dark values are below. */
+  --color-base-900: #fbfcff;
+  --color-base-800: #eef3fd;
+  --color-base-700: #dfe8fa;
+  --color-line: #d3ddf0;
+  --color-line-strong: #a9b9da;
+  --color-ink: #0b1430;
+  --color-muted: #4a5878;
+  --color-blue: #1f50d6;
+  --color-action: #2a62f5;
+  --color-violet: #6a55f0;
+  --color-glow: #cfdcff;
+
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Colors of the app stack illustration. */
+:root {
+  --state-face: #dbe6ff;
+  --state-edge: #9db5f2;
+  --state-node: #ffffff;
+  --state-line: #2a62f5;
+  --native-face: #e7e2ff;
+  --native-edge: #b5a9f5;
+  --native-line: #6a55f0;
+  --release-face: #e6edfb;
+  --release-edge: #aabbe0;
+}
+
+[data-theme='dark'] {
+  --color-base-900: #070b16;
+  --color-base-800: #0b1222;
+  --color-base-700: #121b32;
+  --color-line: #1f2a45;
+  --color-line-strong: #34446c;
+  --color-ink: #eaf0fc;
+  --color-muted: #9dabc9;
+  --color-blue: #5a90ff;
+  --color-violet: #8b7bff;
+  --color-glow: #101c46;
+
+  --state-face: #111e40;
+  --state-edge: #2b4485;
+  --state-node: #16244a;
+  --state-line: #a9c3ff;
+  --native-face: #17173a;
+  --native-edge: #40398a;
+  --native-line: #b9b0ff;
+  --release-face: #0e1730;
+  --release-edge: #2a3a66;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+    background: var(--color-base-900);
+    color-scheme: light;
+  }
+
+  html[data-theme='dark'] {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--color-action);
+    color: white;
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+@utility section-space {
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+}
+
+/* App stack: the active layer slides out like a drawer. */
+.plate {
+  transition:
+    opacity 400ms ease,
+    transform 700ms var(--ease-out-soft);
+}
+
+.stack-label {
+  transition: opacity 250ms ease;
+}
+
+/* Project placeholder: the plates spread apart on hover. */
+.mini-plate {
+  transition: transform 600ms var(--ease-out-soft);
+}
+
+@media (hover: hover) {
+  .group:hover .mini-plate {
+    transform: translateY(var(--spread));
+  }
+}
+
+/* The theme change opens as a circle from the toggle (see theme.js). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate,
+  .mini-plate {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Hero, on load */
+  .rise {
+    animation: rise 900ms var(--ease-out-soft) calc(var(--i, 0) * 90ms) backwards;
+  }
+
+  .rise-line {
+    animation: rise-line 1.1s var(--ease-out-soft) calc(var(--i, 0) * 90ms) backwards;
+  }
+
+  .stack-intro .plate {
+    animation: separate 1.4s var(--ease-out-soft) 350ms backwards;
+  }
+
+  .stack-intro .stack-label {
+    animation: appear 600ms ease calc(1.1s + var(--i, 0) * 110ms) backwards;
+  }
+
+  /* App stack, always running */
+  .plate-float {
+    animation: float 6s ease-in-out calc(var(--i, 0) * -0.7s) infinite alternate;
+  }
+
+  .flow {
+    stroke-dasharray: 5 7;
+    animation: flow 1.4s linear infinite;
+  }
+
+  .chip {
+    animation: blink 4s ease-in-out calc(var(--i, 0) * 0.5s) infinite;
+  }
+
+  .launch {
+    animation: launch 2.6s ease-in-out calc(var(--i, 0) * 0.5s) infinite;
+  }
+
+  /* Sections, on scroll. data-motion is set by useReveal, so nothing is hidden without JS. */
+  [data-motion] .reveal {
+    transition:
+      opacity 800ms ease calc(var(--i, 0) * 80ms),
+      translate 1s var(--ease-out-soft) calc(var(--i, 0) * 80ms);
+  }
+
+  [data-motion] .reveal:not([data-shown]) {
+    opacity: 0;
+    translate: 0 2.75rem;
+  }
+
+  [data-motion] .reveal-title > span {
+    transition: translate 1.1s var(--ease-out-soft);
+  }
+
+  [data-motion] .reveal-title:not([data-shown]) > span {
+    translate: 0 110%;
+  }
+
+  [data-motion] .draw {
+    transform-origin: left;
+    transition: scale 1.6s var(--ease-out-soft) 200ms;
+  }
+
+  [data-motion] .reveal:not([data-shown]) .draw {
+    scale: 0 1;
+  }
+
+  /* Reading progress along the header */
+  @supports (animation-timeline: scroll()) {
+    .progress {
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@media print {
+  .reveal,
+  .reveal-title > span {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+}
+
+@keyframes separate {
+  from {
+    transform: translateY(var(--closed));
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+@keyframes rise-line {
+  from {
+    translate: 0 110%;
+  }
+}
+
+@keyframes float {
+  from {
+    transform: translateY(-4px);
+  }
+  to {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes blink {
+  50% {
+    fill-opacity: 0.25;
+  }
+}
+
+@keyframes launch {
+  0%,
+  100% {
+    transform: translateY(10px);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes progress {
+  from {
+    scale: 0 1;
+  }
+}
