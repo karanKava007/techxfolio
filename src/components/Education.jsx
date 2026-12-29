@@ -25,7 +25,7 @@ export default function Education() {
     <Section
       id="education"
       title="Education, certifications and languages"
-      className="bg-base-800/55"
+      className="frost bg-base-800/60"
     >
       <div className="grid gap-4 md:grid-cols-3 md:gap-5">
         <Column title="Certifications" order={0}>

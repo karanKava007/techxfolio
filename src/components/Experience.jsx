@@ -9,7 +9,7 @@ export default function Experience() {
       id="experience"
       title="Professional experience"
       lead="My day-to-day work, grouped by the part of the app it touches."
-      className="bg-base-800/55"
+      className="frost bg-base-800/60"
     >
       <article className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
         <div className="reveal self-start lg:sticky lg:top-28">

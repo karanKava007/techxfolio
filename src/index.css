@@ -173,6 +173,11 @@
   color: var(--plate-violet);
 }
 
+/* Full-width sections: the background shapes turn into soft color behind the text. */
+.frost {
+  backdrop-filter: blur(36px) saturate(1.3);
+}
+
 /* Frosted glass panel, lit where the pointer is. */
 .glass {
   border: 1px solid var(--color-line);
@@ -203,6 +208,10 @@
   .glass {
     backdrop-filter: blur(10px);
   }
+
+  .frost {
+    backdrop-filter: blur(24px);
+  }
 }
 
 @media (prefers-reduced-transparency: reduce) {
@@ -210,13 +219,22 @@
     background: var(--color-base-800);
     backdrop-filter: none;
   }
+
+  .frost {
+    background: var(--color-base-800);
+    backdrop-filter: none;
+  }
 }
 
 /* App stack: the active layer slides out like a drawer. */
 .plate {
-  transition:
-    opacity 400ms ease,
-    transform 700ms var(--ease-out-soft);
+  transition: transform 700ms var(--ease-out-soft);
+}
+
+.plate-veil {
+  fill: var(--color-base-800);
+  stroke: var(--color-base-800);
+  transition: opacity 400ms ease;
 }
 
 .stack-label {
@@ -243,6 +261,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .plate,
+  .plate-veil,
   .mini-plate {
     transition: none;
   }

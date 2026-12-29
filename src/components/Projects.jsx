@@ -4,7 +4,7 @@ import Section from './Section.jsx'
 
 export default function Projects() {
   return (
-    <Section id="projects" title="Featured projects">
+    <Section id="projects" title="Featured projects" className="frost bg-base-900/50">
       <ul>
         {projects.map((project, index) => (
           <li

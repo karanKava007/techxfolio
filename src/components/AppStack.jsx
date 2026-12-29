@@ -128,7 +128,6 @@ export default function AppStack({ active = null, onActivate, intro = false, lab
                 className="plate"
                 style={{
                   '--closed': `${(1.5 - index) * GAP * 0.86}px`,
-                  opacity: dim(index),
                   transform: active === index ? 'translate(-26px, 15px)' : undefined,
                 }}
                 onMouseEnter={() => onActivate?.(index)}
@@ -142,6 +141,11 @@ export default function AppStack({ active = null, onActivate, intro = false, lab
                   <g transform={ISOMETRIC}>
                     <rect {...PLATE} strokeWidth="1.5" style={{ fill: face, stroke: edge }} />
                     <Art />
+                  </g>
+                  {/* Fades an inactive plate while it still covers the ones below. */}
+                  <g className="plate-veil" style={{ opacity: 1 - dim(index) }}>
+                    <rect {...PLATE} transform={`translate(0 9) ${ISOMETRIC}`} />
+                    <rect {...PLATE} transform={ISOMETRIC} strokeWidth="1.5" />
                   </g>
                 </g>
               </g>
