@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect } from 'react'
 
 // Position in the window, size, scroll distance and outline or filled style of each layer.

@@ -1,4 +1,7 @@
+'use client'
+
 import { Menu, X } from 'lucide-react'
+import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { personalInfo } from '../data/personalInfo.js'
 import ThemeToggle from './ThemeToggle.jsx'
@@ -16,6 +19,7 @@ const links = [
 /** Returns the id of the section crossing the upper part of the screen. */
 function useActiveSection() {
   const [active, setActive] = useState(null)
+  const pathname = usePathname()
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -27,8 +31,11 @@ function useActiveSection() {
       { rootMargin: '-30% 0px -69% 0px' },
     )
     document.querySelectorAll('main > section[id]').forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
-  }, [])
+    return () => {
+      observer.disconnect()
+      setActive(null)
+    }
+  }, [pathname])
 
   return active
 }
@@ -61,7 +68,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 border-b border-line bg-base-900/65 backdrop-blur-xl backdrop-saturate-150">
       <div className="shell flex h-16 items-center justify-between">
         <a
-          href="#top"
+          href="/#top"
           onClick={() => setOpen(false)}
           className="flex min-h-11 items-center text-lg font-bold tracking-[-0.03em]"
         >
@@ -73,7 +80,7 @@ export default function Navbar() {
             {links.map(({ id, label }) => (
               <li key={id}>
                 <a
-                  href={`#${id}`}
+                  href={`/#${id}`}
                   aria-current={active === id ? 'true' : undefined}
                   className="flex min-h-11 items-center px-3.5 text-[0.9375rem] font-medium text-muted transition-colors hover:text-ink aria-[current]:font-semibold aria-[current]:text-blue"
                 >
@@ -115,7 +122,7 @@ export default function Navbar() {
           {links.map(({ id, label }) => (
             <li key={id} className="border-b border-line">
               <a
-                href={`#${id}`}
+                href={`/#${id}`}
                 onClick={() => setOpen(false)}
                 className="block py-4 text-2xl font-semibold tracking-[-0.03em]"
               >

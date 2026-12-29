@@ -31,7 +31,10 @@ export default function ProjectItem({ project, index }) {
               className="mt-5 flex flex-wrap gap-1.5 text-[0.8125rem] leading-none"
             >
               {technologies.map((technology) => (
-                <li key={technology} className="rounded-md border border-line-strong/60 bg-base-900/70 px-2.5 py-1.5">
+                <li
+                  key={technology}
+                  className="rounded-md border border-line-strong/60 bg-base-900/70 px-2.5 py-1.5"
+                >
                   {technology}
                 </li>
               ))}

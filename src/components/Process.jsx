@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useRef, useState } from 'react'
 import { layers } from '../data/process.js'
 import AppStack from './AppStack.jsx'

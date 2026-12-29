@@ -1,16 +1,18 @@
 # Karan Kava – Portfolio
 
-Personal portfolio built with React, Vite and Tailwind CSS. No backend.
+Personal portfolio built with Next.js, React and Tailwind CSS. No backend.
+
+Live: https://karanxfolio.netlify.app
 
 ## Run it
 
-Needs Node.js 20.19+ or 22.12+.
+Needs Node.js 20.9 or newer.
 
 ```bash
 npm install       # once
-npm run dev       # local development, http://localhost:5173
-npm run build     # production build in dist/
-npm run preview   # serve the production build, http://localhost:4173
+npm run dev       # local development, http://localhost:3000
+npm run build     # production build in out/
+npm run preview   # serve the production build, http://localhost:3000
 ```
 
 ## Add your content
@@ -25,7 +27,8 @@ npm run preview   # serve the production build, http://localhost:4173
 | Skills | `src/data/skills.js` |
 | Work experience | `src/data/experience.js` |
 | Education and certifications | `src/data/education.js` |
-| Page title and search description | `index.html` |
+| Page title, search description, Google verification | `src/data/site.js` |
+| Quotes | `src/data/quotes.js` |
 
 **Resume.** Edit `resume/resume.html`, open it in Chrome, choose *Print > Save as PDF* with
 *Background graphics* on, and save it as `public/Karan_Kava_Resume.pdf`.
@@ -36,7 +39,7 @@ without one shows a designed placeholder.
 **Project links.** Fill in `live`, `playStore` or `appStore`. Empty links stay hidden.
 
 **Theme.** The site opens in the light theme. The header button switches to dark and the
-browser remembers the choice. Colors for both are at the top of `src/index.css`.
+browser remembers the choice. Colors for both are at the top of `src/app/globals.css`.
 
 ## Deploy to Netlify
 
@@ -44,21 +47,21 @@ browser remembers the choice. Colors for both are at the top of `src/index.css`.
 
 - **From Git:** push this folder to GitHub, then in Netlify choose
   *Add new project > Import an existing project* and pick the repository.
-- **By hand:** run `npm run build` and drop the `dist` folder on https://app.netlify.com/drop
+- **By hand:** run `npm run build` and drop the `out` folder on https://app.netlify.com/drop
 
-Git deploys also add the canonical URL from the site address Netlify provides.
+The site address in canonical URLs, the sitemap and structured data comes from Netlify, so a
+custom domain is picked up on the next deploy.
 
 ## Structure
 
 ```
-public/            favicon, robots.txt, project screenshots
-scripts/           prerender.mjs writes the rendered page into dist/index.html
+public/            resume PDF, share image, project screenshots
+resume/            editable source of the resume PDF
 src/
-  components/      one file per section, plus shared pieces:
-                   Section, ButtonLink, ResumeLinks, ProjectItem, ProjectImage, ProjectWebWork,
-                   ProjectPlaceholder, AppStack (hero illustration), Icons
+  app/             pages (home, resume, 404), metadata, sitemap.js, robots.js, globals.css
+  components/      one file per section, plus shared pieces
   data/            all editable content
+  structuredData.js  Person, website and project data for search engines
   assets/fonts/    Manrope, self-hosted (license in OFL.txt)
-  index.css        colors, font and animations
-vite.config.js     build setup
+next.config.mjs    static export into out/
 ```

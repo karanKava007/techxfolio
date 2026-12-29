@@ -5,7 +5,7 @@ export default function About() {
   const [intro, ...paragraphs] = personalInfo.about
 
   return (
-    <Section id="about" title="About me">
+    <Section id="about" title={`About ${personalInfo.name}`}>
       <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
         <div className="reveal">
           <p className="text-[clamp(1.3rem,2.3vw,1.75rem)] leading-[1.4] font-medium tracking-[-0.02em]">

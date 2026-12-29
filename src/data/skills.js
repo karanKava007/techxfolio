@@ -10,6 +10,11 @@ export const coreSkills = [
 
 export const skillGroups = [
   {
+    title: 'Web',
+    note: 'Makes websites that fit every screen and can be found.',
+    skills: ['Tailwind CSS', 'Responsive UI', 'Technical SEO', 'PWA'],
+  },
+  {
     title: 'State Management',
     note: 'Keeps data consistent from screen to screen.',
     skills: ['Redux Toolkit', 'Redux Saga', 'React Context API'],
@@ -17,7 +22,7 @@ export const skillGroups = [
   {
     title: 'Navigation & APIs',
     note: 'Moves people through the app and connects it to live data.',
-    skills: ['React Navigation', 'REST APIs', 'Axios', 'Fetch', 'Deep Linking'],
+    skills: ['React Navigation', 'REST APIs', 'GraphQL', 'Axios', 'Fetch', 'Deep Linking'],
   },
   {
     title: 'Firebase',
@@ -28,6 +33,11 @@ export const skillGroups = [
     title: 'Tools & Testing',
     note: 'Tracks every change and tests the code.',
     skills: ['Git', 'GitHub', 'GitLab', 'Jest'],
+  },
+  {
+    title: 'Build & Release',
+    note: 'Takes the app from the code to the stores.',
+    skills: ['Android Builds', 'iOS Builds', 'Google Play Store', 'Apple App Store'],
   },
   {
     title: 'Native & Device Integration',

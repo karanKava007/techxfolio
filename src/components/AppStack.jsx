@@ -1,3 +1,5 @@
+'use client'
+
 import { layers } from '../data/process.js'
 
 const PLATE = { width: 170, height: 310, rx: 24 }
