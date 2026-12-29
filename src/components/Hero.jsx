@@ -13,7 +13,7 @@ export default function Hero() {
   return (
     <section id="top" aria-labelledby="hero-title" className="overflow-hidden">
       <div className="shell">
-        <div className="grid items-center gap-x-8 gap-y-12 pt-10 pb-12 md:pt-14 lg:min-h-[calc(100svh-11.5rem)] lg:grid-cols-[1.02fr_1fr] lg:py-10">
+        <div className="grid items-center gap-x-8 gap-y-12 pt-10 pb-12 md:pt-14 lg:min-h-[calc(100svh-14.5rem)] lg:grid-cols-[1.02fr_1fr] lg:py-10">
           <div>
             <p className="rise flex items-center gap-2 text-[0.9375rem] font-medium text-muted">
               <MapPin size={18} className="shrink-0 text-blue" aria-hidden="true" />
@@ -61,12 +61,12 @@ export default function Hero() {
           <AppStack active={layer} onActivate={setLayer} intro labels />
         </div>
 
-        <dl className="grid border-t border-line sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="glass mb-10 grid rounded-2xl sm:grid-cols-2 lg:grid-cols-4">
           {personalInfo.quickFacts.map(({ label, value }, i) => (
             <div
               key={label}
               style={order(8 + i)}
-              className="rise flex gap-4 border-b border-line py-3.5 sm:block sm:py-5 sm:pr-6"
+              className="rise flex gap-4 border-line px-5 py-3.5 not-last:border-b sm:block sm:border-b-0 sm:px-6 sm:py-5 lg:not-first:border-l"
             >
               <dt className="w-28 shrink-0 text-sm text-muted sm:w-auto">{label}</dt>
               <dd className="text-[0.9375rem] leading-snug font-medium sm:mt-1">{value}</dd>

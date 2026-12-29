@@ -4,7 +4,7 @@ import Section from './Section.jsx'
 function SkillGroup({ title, note, skills, wide, order }) {
   return (
     <div
-      className={`reveal border-t border-line-strong pt-5 ${wide ? 'sm:col-span-2' : ''}`}
+      className={`glass reveal rounded-2xl p-5 md:p-6 ${wide ? 'sm:col-span-2' : ''}`}
       style={{ '--i': order }}
     >
       <h3 className="font-semibold text-blue">{title}</h3>
@@ -36,7 +36,7 @@ export default function Skills() {
           </div>
         ))}
       </div>
-      <div className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-14 grid gap-4 md:gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {skillGroups.map((group, index) => (
           <SkillGroup key={group.title} {...group} order={index % 4} />
         ))}

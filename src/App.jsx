@@ -1,4 +1,5 @@
 import About from './components/About.jsx'
+import Backdrop from './components/Backdrop.jsx'
 import Contact from './components/Contact.jsx'
 import Education from './components/Education.jsx'
 import Experience from './components/Experience.jsx'
@@ -7,9 +8,11 @@ import Hero from './components/Hero.jsx'
 import Navbar from './components/Navbar.jsx'
 import Process from './components/Process.jsx'
 import Projects from './components/Projects.jsx'
+import Quote from './components/Quote.jsx'
 import Skills from './components/Skills.jsx'
 import { experience } from './data/experience.js'
 import { personalInfo } from './data/personalInfo.js'
+import { quotes } from './data/quotes.js'
 import { useReveal } from './useReveal.js'
 
 const structuredData = JSON.stringify({
@@ -38,15 +41,19 @@ export default function App() {
       >
         Skip to content
       </a>
+      <Backdrop />
       <Navbar />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <About />
+        <Quote {...quotes.design} />
         <Process />
         <Skills />
         <Experience />
+        <Quote {...quotes.readable} />
         <Projects />
         <Education />
+        <Quote {...quotes.simplicity} />
         <Contact />
       </main>
       <Footer />

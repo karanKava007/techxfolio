@@ -27,10 +27,10 @@ export default function Process() {
       id="process"
       title="How I build an app"
       lead="A mobile app is more than its screens. These are the four layers I work on, from what people see down to the store release."
-      className="bg-base-800"
+      className="bg-base-800/55"
     >
       <div className="lg:grid lg:grid-cols-2 lg:gap-16">
-        <div className="sticky top-16 z-10 -mx-5 bg-base-800 py-3 md:-mx-10 lg:top-[calc(50vh-15rem)] lg:mx-0 lg:self-start lg:bg-transparent [@media(max-height:560px)]:static">
+        <div className="sticky top-16 z-10 -mx-5 bg-base-800/75 py-3 backdrop-blur-lg md:-mx-10 lg:top-[calc(50vh-15rem)] lg:mx-0 lg:self-start lg:bg-transparent lg:backdrop-blur-none [@media(max-height:560px)]:static">
           <div className="mx-auto w-48 sm:w-64 lg:w-full lg:max-w-[29rem]">
             <AppStack active={active} />
           </div>

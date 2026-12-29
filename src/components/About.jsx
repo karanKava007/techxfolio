@@ -18,12 +18,12 @@ export default function About() {
           </div>
         </div>
 
-        <dl
-          style={{ '--i': 2 }}
-          className="reveal grid grid-cols-2 gap-px self-start overflow-hidden rounded-2xl border border-line bg-line"
-        >
+        <dl style={{ '--i': 2 }} className="glass reveal grid grid-cols-2 self-start rounded-2xl">
           {personalInfo.highlights.map(({ value, label }) => (
-            <div key={label} className="flex flex-col bg-base-800 p-4 sm:p-6">
+            <div
+              key={label}
+              className="flex flex-col border-line p-4 even:border-l nth-[n+3]:border-t sm:p-6"
+            >
               <dt className="order-2 mt-1 text-sm text-muted">{label}</dt>
               <dd className="text-lg leading-tight font-semibold tracking-[-0.025em] sm:text-2xl">
                 {value}

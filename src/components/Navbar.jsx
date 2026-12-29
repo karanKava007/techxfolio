@@ -58,7 +58,7 @@ export default function Navbar() {
   }, [open])
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-base-900/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-line bg-base-900/65 backdrop-blur-xl backdrop-saturate-150">
       <div className="shell flex h-16 items-center justify-between">
         <a
           href="#top"

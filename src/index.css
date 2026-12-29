@@ -37,6 +37,14 @@
   --native-line: #6a55f0;
   --release-face: #e6edfb;
   --release-edge: #aabbe0;
+
+  --glow-blue: rgb(42 98 245 / 0.2);
+  --glow-violet: rgb(106 85 240 / 0.17);
+  --glass-fill: rgb(255 255 255 / 0.55);
+  --glass-edge: rgb(255 255 255 / 0.9);
+  --glass-light: rgb(42 98 245 / 0.13);
+  --plate-blue: rgb(42 98 245 / 0.24);
+  --plate-violet: rgb(106 85 240 / 0.28);
 }
 
 [data-theme='dark'] {
@@ -60,6 +68,14 @@
   --native-line: #b9b0ff;
   --release-face: #0e1730;
   --release-edge: #2a3a66;
+
+  --glow-blue: rgb(42 98 245 / 0.26);
+  --glow-violet: rgb(106 85 240 / 0.2);
+  --glass-fill: rgb(20 31 60 / 0.5);
+  --glass-edge: rgb(255 255 255 / 0.09);
+  --glass-light: rgb(90 144 255 / 0.16);
+  --plate-blue: rgb(90 144 255 / 0.24);
+  --plate-violet: rgb(139 123 255 / 0.28);
 }
 
 @layer base {
@@ -115,6 +131,85 @@
 
 @utility section-space {
   padding-block: clamp(4.5rem, 9vw, 8rem);
+}
+
+/* Page background. Gradients instead of blur filters, so scrolling stays cheap. */
+.blob {
+  position: absolute;
+  width: max(62vw, 34rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.blob-a {
+  top: -28%;
+  right: -16%;
+  background: radial-gradient(closest-side, var(--glow-blue), transparent);
+}
+
+.blob-b {
+  bottom: -30%;
+  left: -20%;
+  background: radial-gradient(closest-side, var(--glow-violet), transparent);
+}
+
+.blob-c {
+  top: 32%;
+  left: 34%;
+  width: max(38vw, 22rem);
+  background: radial-gradient(closest-side, var(--glow-blue), transparent);
+  opacity: 0.55;
+}
+
+.back-plate {
+  position: absolute;
+}
+
+.back-plate-blue {
+  color: var(--plate-blue);
+}
+
+.back-plate-violet {
+  color: var(--plate-violet);
+}
+
+/* Frosted glass panel, lit where the pointer is. */
+.glass {
+  border: 1px solid var(--color-line);
+  background:
+    radial-gradient(
+      22rem circle at var(--x, 50%) var(--y, 0%),
+      var(--glass-light-now, transparent),
+      transparent 70%
+    ),
+    var(--glass-fill);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    0 18px 40px -28px rgb(20 40 110 / 0.35);
+  backdrop-filter: blur(16px) saturate(1.4);
+}
+
+@media (hover: hover) {
+  .glass:hover {
+    --glass-light-now: var(--glass-light);
+  }
+}
+
+@media (width < 48rem) {
+  .back-plate {
+    scale: 0.6;
+  }
+
+  .glass {
+    backdrop-filter: blur(10px);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: var(--color-base-800);
+    backdrop-filter: none;
+  }
 }
 
 /* App stack: the active layer slides out like a drawer. */
@@ -222,16 +317,55 @@
     scale: 0 1;
   }
 
+  /* Background */
+  .blob {
+    animation: drift 26s ease-in-out infinite alternate;
+  }
+
+  .blob-b {
+    animation-duration: 32s;
+    animation-direction: alternate-reverse;
+  }
+
+  .blob-c {
+    animation-duration: 21s;
+  }
+
   /* Reading progress along the header */
   @supports (animation-timeline: scroll()) {
     .progress {
       animation: progress linear both;
       animation-timeline: scroll(root);
     }
+
+    .back-plate {
+      animation: travel linear both;
+      animation-timeline: scroll(root);
+    }
+
+    .quote {
+      view-timeline: --quote block;
+    }
+
+    .quote-word {
+      animation: light-up linear both;
+      animation-timeline: --quote;
+      animation-range: cover calc(12% + var(--p) * 26%) cover calc(22% + var(--p) * 26%);
+    }
+
+    .settle {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
   }
 }
 
 @media print {
+  .quote-word {
+    opacity: 1 !important;
+  }
+
   .reveal,
   .reveal-title > span {
     opacity: 1 !important;
@@ -292,6 +426,30 @@
   }
   50% {
     transform: translateY(-14px);
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translate(9vw, 7vh) scale(1.12);
+  }
+}
+
+@keyframes travel {
+  to {
+    transform: translateY(var(--travel));
+  }
+}
+
+@keyframes light-up {
+  from {
+    opacity: 0.3;
+  }
+}
+
+@keyframes settle {
+  from {
+    scale: 1.14;
   }
 }
 

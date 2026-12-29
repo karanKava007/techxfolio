@@ -4,7 +4,7 @@ import Section from './Section.jsx'
 
 function Column({ title, order, children }) {
   return (
-    <div className="reveal border-t border-line-strong pt-5" style={{ '--i': order }}>
+    <div className="glass reveal rounded-2xl p-5 md:p-6" style={{ '--i': order }}>
       <h3 className="font-semibold text-blue">{title}</h3>
       <dl className="mt-4 space-y-5">{children}</dl>
     </div>
@@ -22,8 +22,12 @@ function Entry({ title, children }) {
 
 export default function Education() {
   return (
-    <Section id="education" title="Education, certifications and languages" className="bg-base-800">
-      <div className="grid gap-x-8 gap-y-10 md:grid-cols-3">
+    <Section
+      id="education"
+      title="Education, certifications and languages"
+      className="bg-base-800/55"
+    >
+      <div className="grid gap-4 md:grid-cols-3 md:gap-5">
         <Column title="Certifications" order={0}>
           {certifications.map(({ title, institute, grade }) => (
             <Entry key={title} title={title}>
