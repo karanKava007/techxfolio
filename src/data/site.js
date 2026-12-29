@@ -15,5 +15,5 @@ export const site = {
     alt: `${personalInfo.name}, ${personalInfo.title}`,
   },
   // From Google Search Console: Settings > Ownership verification > HTML tag. Only the content value.
-  googleVerification: '',
+  googleVerification: 'PqC3EiGmiStT5xcTBaHzqyUZH0SwXtlJmsCsaQ4VRz4',
 }
